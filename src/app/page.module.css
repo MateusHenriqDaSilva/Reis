@@ -1,0 +1,222 @@
+.container {
+  min-height: 100vh;
+  background-color: #fffbeb;
+}
+
+.header {
+  background-color: #dc2626;
+  color: white;
+  padding: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.headerContent {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logoContainer {
+  margin-bottom: 1rem;
+}
+
+.logoPlaceholder {
+  width: 8rem;
+  height: 8rem;
+  background-color: white;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.logoText {
+  color: #dc2626;
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+.title {
+  font-size: 1.875rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.socialIcons {
+  display: flex;
+  gap: 1rem;
+}
+
+.socialLink {
+  color: white;
+  transition: color 0.3s;
+}
+
+.socialLink:hover {
+  color: #fde68a;
+}
+
+.main {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1rem;
+}
+
+.menuTitle {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #b91c1c;
+}
+
+.menuGrid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .menuGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .menuGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.menuItem {
+  background-color: white;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transform: scale(1);
+  transition: transform 0.3s;
+}
+
+.menuItem:hover {
+  transform: scale(1.05);
+}
+
+.itemName {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.itemPrice {
+  color: #dc2626;
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+.footer {
+  background-color: #dc2626;
+  color: white;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+.footerContent {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 50;
+}
+
+.modalContent {
+  background-color: white;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  max-width: 28rem;
+  width: 100%;
+}
+
+.modalTitle {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #b91c1c;
+  margin-bottom: 1rem;
+}
+
+.modalText {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.modalHighlight {
+  font-weight: 600;
+}
+
+.modalPrice {
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+}
+
+.priceHighlight {
+  font-weight: bold;
+  color: #dc2626;
+}
+
+.pixContainer {
+  background-color: #f3f4f6;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.pixLabel {
+  font-size: 0.875rem;
+  color: #4b5563;
+  margin-bottom: 0.5rem;
+}
+
+.pixKey {
+  font-size: 1.125rem;
+  font-family: monospace;
+  font-weight: bold;
+  word-break: break-all;
+}
+
+.modalNote {
+  font-size: 0.875rem;
+  color: #4b5563;
+  margin-bottom: 1rem;
+}
+
+.closeButton {
+  width: 100%;
+  background-color: #dc2626;
+  color: white;
+  padding: 0.5rem 0;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.closeButton:hover {
+  background-color: #b91c1c;
+}

@@ -1,103 +1,133 @@
-import Image from "next/image";
+// app/page.tsx
+'use client';
+
+import { useState } from 'react';
+import { FaFacebook, FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import Image from 'next/image';
+import styles from './page.module.css';
+
+interface MenuItem {
+  id: number;
+  name: string;
+  price: number;
+}
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
+  const [showPixModal, setShowPixModal] = useState(false);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const menuItems: MenuItem[] = [
+    { id: 1, name: 'X-Bacon', price: 20.00 },
+    { id: 2, name: 'X-Frango', price: 20.00 },
+    { id: 3, name: 'X-Bacon Calabresa', price: 22.00 },
+    { id: 4, name: 'Moda da Casa', price: 22.00 },
+    { id: 5, name: 'Churrasquinho', price: 25.00 },
+    { id: 6, name: 'X-Tudo', price: 25.00 },
+    { id: 7, name: 'Misto Quente', price: 13.00 },
+    { id: 8, name: 'Cachorro Quente', price: 14.00 },
+    { id: 9, name: 'Cachorro Quente Especial', price: 20.00 },
+    { id: 10, name: 'Pit Bull', price: 22.00 },
+    { id: 11, name: 'X-Egg', price: 18.00 },
+    { id: 12, name: 'X-Burguer', price: 15.00 },
+    { id: 13, name: 'X-Salada', price: 16.00 },
+    { id: 14, name: 'X-Tudo Especial', price: 32.00 },
+    { id: 15, name: 'X-Calabresa', price: 20.00 },
+    { id: 16, name: 'X-Frango Bacon', price: 22.00 },
+    { id: 17, name: 'X-Salado Duplo', price: 18.00 },
+    { id: 18, name: 'Misto c/Hamburguer', price: 15.00 },
+  ];
+
+  const handleItemClick = (item: MenuItem) => {
+    setSelectedItem(item);
+    setShowPixModal(true);
+  };
+
+  const closeModal = () => {
+    setShowPixModal(false);
+    setSelectedItem(null);
+  };
+
+  return (
+    <div className={styles.container}>
+      {/* Header */}
+      <header className={styles.header}>
+        <div className={styles.headerContent}>
+          <div className={styles.logoContainer}>
+            {/* Substitua pela sua imagem reis.png */}
+            <div className={styles.logoPlaceholder}>
+              <span className={styles.logoText}>REIS</span>
+            </div>
+          </div>
+          <h1 className={styles.title}>Reis Lanches</h1>
+          <div className={styles.socialIcons}>
+            <a href="#" className={styles.socialLink}>
+              <FaFacebook size={24} />
+            </a>
+            <a href="#" className={styles.socialLink}>
+              <FaInstagram size={24} />
+            </a>
+            <a href="#" className={styles.socialLink}>
+              <FaWhatsapp size={24} />
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className={styles.main}>
+        <h2 className={styles.menuTitle}>Cardápio Digital</h2>
+        
+        <div className={styles.menuGrid}>
+          {menuItems.map((item) => (
+            <div 
+              key={item.id} 
+              className={styles.menuItem}
+              onClick={() => handleItemClick(item)}
+            >
+              <h3 className={styles.itemName}>{item.name}</h3>
+              <p className={styles.itemPrice}>R$ {item.price.toFixed(2)}</p>
+            </div>
+          ))}
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer */}
+      <footer className={styles.footer}>
+        <div className={styles.footerContent}>
+          <p>© {new Date().getFullYear()} Reis Lanches - Todos os direitos reservados</p>
+        </div>
       </footer>
+
+      {/* Modal de Pagamento PIX */}
+      {showPixModal && selectedItem && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.modalContent}>
+            <h2 className={styles.modalTitle}>Pagamento com PIX</h2>
+            <p className={styles.modalText}>
+              Você selecionou: <span className={styles.modalHighlight}>{selectedItem.name}</span>
+            </p>
+            <p className={styles.modalPrice}>
+              Valor: <span className={styles.priceHighlight}>R$ {selectedItem.price.toFixed(2)}</span>
+            </p>
+            
+            <div className={styles.pixContainer}>
+              <p className={styles.pixLabel}>Chave PIX:</p>
+              <p className={styles.pixKey}>14998141027</p>
+            </div>
+            
+            <p className={styles.modalNote}>
+              Após realizar o pagamento, envie o comprovante para nosso WhatsApp.
+            </p>
+            
+            <button 
+              onClick={closeModal}
+              className={styles.closeButton}
+            >
+              Fechar
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
